@@ -1,0 +1,19 @@
+# Local OS junk
+.DS_Store
+Thumbs.db
+
+# Build outputs
+*.log
+*.tmp
+*.sqlite3
+*.env
+
+# Python artifacts
+__pycache__/
+*.pyc
+venv/
+env/
+*.egg-info/
+
+# Repo guidance (keep tracked somewhere else)
+AGENTS.md
