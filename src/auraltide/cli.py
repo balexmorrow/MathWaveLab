@@ -1,10 +1,12 @@
 """Simple CLI to sample the latest AuralTide wave generator."""
 import argparse
 import json
+from pathlib import Path
 from typing import Dict
 
 from .analysis import summarize_wave
 from .generator import WaveGenerator
+from .report import build_report, save_report
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -21,6 +23,7 @@ def build_parser() -> argparse.ArgumentParser:
         default="summary",
         help="Output either quick summary text or JSON data.",
     )
+    parser.add_argument("--output", type=Path, help="Write the report JSON to this path.")
     return parser
 
 
@@ -47,8 +50,12 @@ def run_cli() -> None:
     )
     samples = generator.generate_series()
     summary = summarize_wave(samples)
+    report = build_report(generator.describe_run(), summary)
+    if args.output:
+        saved = save_report(args.output, report)
+        print(f"Wrote report to {saved}")
     if args.format == "json":
-        print(json.dumps(summary))
+        print(json.dumps(report))
     else:
         print(generator.describe_run())
         print(format_summary(summary))
