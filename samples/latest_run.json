@@ -1,0 +1,9 @@
+{
+  "description": "AuralTide run with 90.0s at 12Hz, amplitude 1.0, period ~8.0s, seed 3350.",
+  "stats": {
+    "count": 1080,
+    "mean": -0.0041,
+    "peak": 0.9988,
+    "trough": -0.9988
+  }
+}
